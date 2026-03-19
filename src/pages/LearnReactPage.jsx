@@ -85,6 +85,79 @@ function App() {
     },
     {
       id: 4,
+      title: "Class Components",
+      icon: "📦",
+      content: `The old way to write React components.
+
+Features:
+• Extends React.Component
+• Has render() method
+• Uses this.state
+• Method binding required
+
+Modern apps use functional components.`,
+      code: `class Counter extends React.Component {
+  constructor(props) {
+    super(props);
+    this.state = { count: 0 };
+  }
+
+  increment = () => {
+    this.setState({ 
+      count: this.state.count + 1 
+    });
+  }
+
+  render() {
+    return (
+      <div>
+        <p>Count: {this.state.count}</p>
+        <button onClick={this.increment}>+</button>
+      </div>
+    );
+  }
+}`,
+    },
+    {
+      id: 5,
+      title: "Lifecycle Methods",
+      icon: "🔄",
+      content: `Class component methods at different stages.
+
+Methods:
+• componentDidMount()
+• componentDidUpdate()
+• componentWillUnmount()
+
+Note: Use hooks instead`,
+      code: `class LifecycleDemo extends React.Component {
+  componentDidMount() {
+    console.log('Mounted');
+  }
+
+  componentDidUpdate() {
+    console.log('Updated');
+  }
+
+  componentWillUnmount() {
+    console.log('Unmounting');
+  }
+
+  render() {
+    return <div>Class Component</div>;
+  }
+}
+
+// Modern equivalent
+function Demo() {
+  useEffect(() => {
+    console.log('Mounted');
+    return () => console.log('Unmounting');
+  }, []);
+}`,
+    },
+    {
+      id: 6,
       title: "Props",
       icon: "📦",
       content: `Props pass data from parent to child.
@@ -112,7 +185,7 @@ function App() {
 }`,
     },
     {
-      id: 5,
+      id: 7,
       title: "State",
       icon: "💾",
       content: `State is data that changes in a component.
@@ -145,7 +218,7 @@ Key Points:
 }`,
     },
     {
-      id: 6,
+      id: 8,
       title: "useState Hook",
       icon: "🎣",
       content: `useState adds state to functional components.
@@ -177,7 +250,7 @@ function Counter() {
 }`,
     },
     {
-      id: 7,
+      id: 9,
       title: "Event Handling",
       icon: "🖱️",
       content: `Handle user interactions in React.
@@ -214,7 +287,7 @@ Common Events:
 }`,
     },
     {
-      id: 8,
+      id: 10,
       title: "Conditional Rendering",
       icon: "❓",
       content: `Show/hide elements based on conditions.
@@ -243,7 +316,7 @@ Methods:
 }`,
     },
     {
-      id: 9,
+      id: 11,
       title: "Lists & Keys",
       icon: "📋",
       content: `Render dynamic lists with map().
@@ -279,7 +352,7 @@ Key Points:
 }`,
     },
     {
-      id: 10,
+      id: 12,
       title: "Forms",
       icon: "📝",
       content: `Handle form inputs with controlled components.
@@ -322,7 +395,7 @@ Key Points:
 }`,
     },
     {
-      id: 11,
+      id: 13,
       title: "useEffect Hook",
       icon: "⚡",
       content: `Perform side effects in functional components.
@@ -351,7 +424,7 @@ function DataFetcher() {
 }`,
     },
     {
-      id: 12,
+      id: 14,
       title: "Virtual DOM",
       icon: "🖥️",
       content: `React's in-memory DOM representation.
@@ -380,7 +453,7 @@ How It Works:
 }`,
     },
     {
-      id: 13,
+      id: 15,
       title: "Context API",
       icon: "🌐",
       content: `Share state without prop drilling.
@@ -413,90 +486,6 @@ function Header() {
         setTheme(theme === 'dark' ? 'light' : 'dark')}>
         Toggle
       </button>
-    </div>
-  );
-}`,
-    },
-    {
-      id: 14,
-      title: "Lifecycle Methods",
-      icon: "🔄",
-      content: `Class component methods at different stages.
-
-Methods:
-• componentDidMount()
-• componentDidUpdate()
-• componentWillUnmount()
-
-Note: Use hooks instead`,
-      code: `class LifecycleDemo extends React.Component {
-  componentDidMount() {
-    console.log('Mounted');
-  }
-
-  componentDidUpdate() {
-    console.log('Updated');
-  }
-
-  componentWillUnmount() {
-    console.log('Unmounting');
-  }
-
-  render() {
-    return <div>Class Component</div>;
-  }
-}
-
-// Modern equivalent
-function Demo() {
-  useEffect(() => {
-    console.log('Mounted');
-    return () => console.log('Unmounting');
-  }, []);
-}`,
-    },
-    {
-      id: 15,
-      title: "Class Components",
-      icon: "📦",
-      content: `The old way to write React components.
-
-Features:
-• Extends React.Component
-• Has render() method
-• Uses this.state
-• Method binding required
-
-Modern apps use functional components.`,
-      code: `class Counter extends React.Component {
-  constructor(props) {
-    super(props);
-    this.state = { count: 0 };
-  }
-
-  increment = () => {
-    this.setState({ 
-      count: this.state.count + 1 
-    });
-  }
-
-  render() {
-    return (
-      <div>
-        <p>Count: {this.state.count}</p>
-        <button onClick={this.increment}>+</button>
-      </div>
-    );
-  }
-}
-
-// Modern functional way
-function Counter() {
-  const [count, setCount] = useState(0);
-  return (
-    <div>
-      <p>Count: {count}</p>
-      <button onClick={() => setCount(count + 1)}>+</button>
     </div>
   );
 }`,
