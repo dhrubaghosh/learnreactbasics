@@ -3,6 +3,7 @@ import { ChevronRight, ChevronLeft, Home } from "lucide-react";
 
 const LearnReactPage = () => {
   const [currentSlide, setCurrentSlide] = useState(null);
+  const [copiedId, setCopiedId] = useState(null);
 
   const slides = [
     {
@@ -536,7 +537,23 @@ function Header() {
           </div>
 
           <div className="bg-gray-900 rounded-xl shadow p-8">
-            <h3 className="text-white font-bold mb-4">Code Example</h3>
+            <div className="flex items-center justify-between mb-4">
+              <h3 className="text-white font-bold">Code Example</h3>
+              <button
+                onClick={() => {
+                  navigator.clipboard.writeText(slide.code);
+                  setCopiedId(slide.id);
+                  setTimeout(() => setCopiedId(null), 2000);
+                }}
+                className={`px-3 py-1 text-sm rounded transition font-semibold ${
+                  copiedId === slide.id
+                    ? "bg-green-500 text-white"
+                    : "bg-indigo-600 text-white hover:bg-indigo-700"
+                }`}
+              >
+                {copiedId === slide.id ? "Copied" : "Copy"}
+              </button>
+            </div>
             <div className="bg-gray-800 rounded p-4 overflow-auto max-h-96">
               <pre className="text-gray-100 font-mono text-sm leading-relaxed">
                 <code>{slide.code}</code>
